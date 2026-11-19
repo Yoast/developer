@@ -310,6 +310,7 @@ module.exports = {
 						"features/yoast-seo-abilities/terms-seo-data",
 						"features/yoast-seo-abilities/archives-and-special-pages-seo-settings",
 						"features/yoast-seo-abilities/author-schema",
+						"features/yoast-seo-abilities/author-seo-data",
 						"features/yoast-seo-abilities/feature-toggles",
 						"features/yoast-seo-abilities/site-representation",
 						"features/yoast-seo-abilities/blocked-bots",

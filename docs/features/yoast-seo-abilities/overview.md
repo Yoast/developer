@@ -22,7 +22,7 @@ Yoast SEO registers the following abilities:
   * the SEO analysis score
   * the readability analysis score
   * the inclusive language analysis score.
-* Two [Post's SEO data](posts-seo-data.md) abilities for working with the SEO data of individual posts:
+* Two [Post's SEO data](posts-seo-data.md) abilities for working with the SEO data of individual posts of any post type:
   * one that **reads** a post's SEO data
   * one that **updates** it.
 * Two [Term's SEO data](terms-seo-data.md) abilities for working with the SEO data of individual taxonomy terms (categories, tags, and custom taxonomies):
@@ -36,6 +36,9 @@ Yoast SEO registers the following abilities:
 * One [Author schema](author-schema.md) ability for working with the author schema settings of individual users, which populate their Person schema:
   * it **reads** a user's author schema settings
   * and **updates** them.
+* Two [Author SEO data](author-seo-data.md) abilities for working with the SEO data of individual author archives:
+  * one that **reads** an author archive's SEO data
+  * one that **updates** it.
 * Six [Feature toggle](feature-toggles.md) abilities that enable or disable individual Yoast SEO features:
   * `yoast-seo/set-llms-txt-status` — toggle the llms.txt feature on or off
   * `yoast-seo/set-schema-aggregation-endpoint-status` — toggle the Schema Aggregation endpoint on or off
@@ -82,6 +85,11 @@ Beyond reading analysis scores, the agent can also read and update the SEO data 
 * Or even a bulk fetch and update of posts: _"Get me the SEO titles of all posts about hiking boots and noindex the ones without a custom SEO title."_
 
 See [Post's SEO data](posts-seo-data.md#update-post-seo-data), [Term's SEO data](terms-seo-data.md#update-term-seo-data), [Archives' and special pages' SEO settings](archives-and-special-pages-seo-settings.md#update-archive-and-special-page-seo-settings), and [Author schema](author-schema.md#input) for the full lists of fields the agent can read and update.
+
+The same pattern extends to author archives with the [Author SEO data](author-seo-data.md) abilities:
+* _"Get the SEO settings for the author archive at https://example.com/author/jane/ and tell me whether it's being indexed."_
+* _"Set a custom meta description for the author archive of user 7."_
+* _"Noindex the author archive of this contributor since they publish very little content."_
 
 That way, Yoast SEO exposes both the results of its analyses and the SEO data of individual posts to authenticated AI agents. This allows users to exploit AI capabilities to easily navigate through useful SEO data of their website and create reports, map out plans and perform SEO-related actions accordingly.
 

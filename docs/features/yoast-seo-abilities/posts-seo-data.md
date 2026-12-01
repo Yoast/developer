@@ -213,7 +213,7 @@ Both abilities return the same object (`get-post-seo-data` inside an array, `upd
 | `post_type` | string | The post type slug. |
 | `post_status` | string \| null | The post status, such as `publish` or `draft`. |
 | `seo_title` | string \| null | The custom SEO title, or `null` when none is set. |
-| `seo_title_rendered` | string \| null | The SEO title as output on the front end, with the default template applied and snippet variables expanded. |
+| `seo_title_rendered` | string \| null | The SEO title as output on the front end, with the default template applied and replacement variables expanded. |
 | `meta_description` | string \| null | The custom meta description, or `null` when none is set. |
 | `meta_description_rendered` | string \| null | The meta description as output on the front end. |
 | `focus_keyphrase` | string \| null | The focus keyphrase, or `null` when none is set. |
@@ -242,7 +242,7 @@ Both abilities return the same object (`get-post-seo-data` inside an array, `upd
 | `readability_score` | string | The result of the readability analysis when the post was last saved. |
 | `inclusive_language_score` | string | The result of the inclusive language analysis when the post was last saved. |
 
-The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with snippet variables expanded. A rendered title, description, or canonical URL is `null` when nothing is output, while `schema_page_type_rendered` and `schema_article_type_rendered` are empty lists in that case. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
+The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with replacement variables expanded. A rendered title, description, or canonical URL is `null` when nothing is output, while `schema_page_type_rendered` and `schema_article_type_rendered` are empty lists in that case. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
 
 ## Full definition
 A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:

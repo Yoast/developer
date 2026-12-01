@@ -143,7 +143,7 @@ Not every target has every field:
 | `post_type_archive` | Yes | Yes | Yes | Yes |
 
 :::note
-The title and description fields are templates that can contain snippet variables in the `%%variable%%` format, which are replaced with the values of the page they are shown on. Only use snippet variables that apply to the pages you update: the ones that do not (like `%%term_title%%` on author archives) are silently removed when the pages are rendered.
+The title and description fields are templates that can contain replacement variables in the `%%variable%%` format, which are replaced with the values of the page they are shown on. Only use replacement variables that apply to the pages you update: the ones that do not (like `%%term_title%%` on author archives) are silently removed when the pages are rendered.
 :::
 
 ### Output
@@ -223,9 +223,9 @@ Both abilities return the same object (`get-archive-and-special-page-seo-setting
 | `social_title` | string | The social title template. Only present with Yoast SEO Premium. |
 | `social_description` | string | The social description template. Only present with Yoast SEO Premium. |
 | `enabled` | boolean | Whether these pages are in use on the site. `false` when author or date archives are disabled in the Yoast SEO settings. It can only be changed in the Yoast SEO settings. |
-| `shared` | boolean | Whether these settings are shared by many pages, like all author archives. A shared template applies to every one of those pages, so it should use snippet variables for what differs between them, rather than text about one specific page. |
+| `shared` | boolean | Whether these settings are shared by many pages, like all author archives. A shared template applies to every one of those pages, so it should use replacement variables for what differs between them, rather than text about one specific page. |
 
-The templates are returned as stored, with their snippet variables (like `%%sitename%%`) unexpanded, not as shown on the site.
+The templates are returned as stored, with their replacement variables (like `%%sitename%%`) unexpanded, not as shown on the site.
 
 ## Full definition
 A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:

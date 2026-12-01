@@ -247,7 +247,7 @@ add_action( 'init', 'register_my_plugin_sitemap_css' );
  * @return void
  */
 function my_plugin_output_sitemap_css() {
-    echo 'body { background: #fff; font-family: sans-serif; }';
+    echo ':root { background: #fff; font-family: sans-serif; }';
 }
 ```
 

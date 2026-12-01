@@ -338,6 +338,7 @@ module.exports = {
 					},
 					items: [
 						"customization/apis/rest-api",
+						"customization/apis/post-meta-rest-api",
 						"customization/apis/surfaces-api",
 						"customization/apis/metadata-api",
 						"features/schema/api",
@@ -359,6 +360,7 @@ module.exports = {
 						"customization/yoast-seo/filters/yoast-seo-usage-tracking-filter",
 						"customization/yoast-seo/filters/capability-roles-filter",
 						"customization/yoast-seo/filters/change-metabox-prio-filter",
+						"customization/yoast-seo/filters/disable-metabox-in-block-editor-filter",
 						"customization/yoast-seo/filters/cornerstone-post-types-filter",
 						"customization/yoast-seo/filters/shortcodes-filter",
 						"customization/yoast-seo/filters/markdown-enabled-filter",

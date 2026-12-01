@@ -145,7 +145,7 @@ For each page which contains video, the sitemap contains a `<url>` wrapper, with
 * **(Optional)** `family_friendly` is a boolean value, configured in the video embed UI
 * **(Optional)** `uploader` is the name of the person who uploaded the video, with optional info property referencing a profile/homepage
 
-The video XML sitemap uses a dedicated XSL file.
+The video XML sitemap uses a dedicated CSS file.
 
 ### News sitemaps
 Our [News SEO for WordPress plugin](https://yoast.com/features/news-seo/) adds an additional *news sitemap* (at `news-sitemap.xml`, and included in the sitemap index) which contains information news articles published on the site.
@@ -177,7 +177,7 @@ The sitemap contains a `<url>` wrapper, with a `<loc>` value (the canonical URL 
 * **(Optional)** An `image:image` property should be output for each image in / associated with a page, with:
   * A `loc` property (referencing the absolute URL of the image)
 
-The news XML sitemap uses a dedicated XSL file.
+The news XML sitemap uses a dedicated CSS file.
 
 :::info
 

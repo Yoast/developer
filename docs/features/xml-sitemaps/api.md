@@ -219,11 +219,11 @@ add_filter( 'wpseo_disable_xml_sitemap_cache_priming', 'disable_sitemap_cache_pr
 
 ## Stylesheet
 
-Yoast SEO styles its XML sitemaps with a CSS stylesheet by default. Add-ons that register custom sitemap types can supply their own CSS stylesheets, and any plugin can filter the stylesheet processing instruction for the main sitemap.
+Yoast SEO styles its XML sitemaps with a CSS stylesheet by default. Add-ons that register custom sitemap types can supply their own CSS stylesheets, and any plugin can filter the stylesheet processing instruction that Yoast SEO adds to the XML sitemaps.
 
 ### Register a CSS stylesheet for a custom sitemap type
 
-Call `WPSEO_Sitemaps::register_css()` during `init` to register a callback that outputs the CSS content for a named sitemap type. Yoast SEO serves the stylesheet from `<name>-sitemap.css` on the home URL.
+Call `WPSEO_Sitemaps::register_css()` during `init` to register a callback that outputs the CSS content for a named sitemap type. If the name contains only lowercase letters, Yoast SEO serves the stylesheet from `<name>-sitemap.css` on the home URL. If the name contains other characters, pass a regular expression that matches the URL of your stylesheet as the third argument.
 
 ```php
 <?php
@@ -235,7 +235,7 @@ Call `WPSEO_Sitemaps::register_css()` during `init` to register a callback that 
 function register_my_plugin_sitemap_css() {
     global $wpseo_sitemaps;
     if ( isset( $wpseo_sitemaps ) && ! empty( $wpseo_sitemaps ) ) {
-        $wpseo_sitemaps->register_css( 'my-plugin', 'my_plugin_output_sitemap_css' );
+        $wpseo_sitemaps->register_css( 'myplugin', 'my_plugin_output_sitemap_css' );
     }
 }
 
@@ -251,28 +251,58 @@ function my_plugin_output_sitemap_css() {
 }
 ```
 
-The stylesheet is then available at `<home_url>/my-plugin-sitemap.css` and can be referenced from your sitemap's `<?xml-stylesheet?>` processing instruction.
+The stylesheet is then available at `<home_url>/myplugin-sitemap.css` and can be referenced from your sitemap's `<?xml-stylesheet?>` processing instruction.
 
 **Deprecation notice:** `WPSEO_Sitemaps::register_xsl()` and the `wpseo_xsl_<type>` action were deprecated in Yoast SEO 29.0. Use `WPSEO_Sitemaps::register_css()` instead.
 
-### Filter the stylesheet URL for the main XML sitemap
+### Filter the stylesheet processing instruction
 
-Use the `wpseo_stylesheet_url` filter to modify the XML-stylesheet processing instruction that Yoast SEO prepends to the main sitemap.
+Use the `wpseo_stylesheet_url` filter to modify the XML-stylesheet processing instruction that Yoast SEO adds to the XML sitemaps. The filter receives the full processing instruction, not only the URL.
+
+:::note
+Return a processing instruction that has `type="text/css"`. If the filtered value links another type of stylesheet, such as XSL, Yoast SEO leaves the stylesheet out of the XML sitemap.
+:::
 
 ```php
 <?php
 /**
- * Filters the stylesheet URL for the main XML sitemap.
+ * Replaces the default stylesheet of the XML sitemaps with a custom CSS stylesheet.
  *
  * @param string $stylesheet Full XML-stylesheet processing instruction.
  *
  * @return string Modified processing instruction.
  */
 function my_sitemap_stylesheet_url( $stylesheet ) {
-    return str_replace( 'main-sitemap.css', 'custom-sitemap.css', $stylesheet );
+    if ( strpos( $stylesheet, 'main-sitemap.css' ) === false ) {
+        return $stylesheet;
+    }
+
+    $url = WPSEO_Sitemaps_Router::get_base_url( 'myplugin-sitemap.css' );
+
+    return '<?xml-stylesheet type="text/css" href="' . esc_url( $url ) . '"?>';
 }
 
 add_filter( 'wpseo_stylesheet_url', 'my_sitemap_stylesheet_url' );
+```
+
+### Filter the sitemap stylesheet URL
+
+By default, Yoast SEO resolves the stylesheet URL relative to `home_url` or the plugin directory. On sites where `home_url()` and `site_url()` differ, the stylesheet URL is `main-sitemap.css` relative to `home_url`, and you can use the `wpseo_sitemap_public_url` filter to override it, for example to serve the stylesheet from a CDN.
+
+:::note
+This filter is only applied when `home_url()` and `site_url()` differ. On sites where they are the same, the filter does not run and the stylesheet URL cannot be changed with it.
+:::
+
+```php
+<?php
+/**
+ * Filters the stylesheet URL used when home_url() and site_url() differ.
+ *
+ * @param string $current_url The current stylesheet URL (main-sitemap.css relative to home_url).
+ */
+add_filter( 'wpseo_sitemap_public_url', function ( $current_url ) {
+  return 'https://cdn.example.com/main-sitemap.css';
+} );
 ```
 
 ## Miscellaneous
@@ -349,16 +379,4 @@ For instance, if you want to use xhtml:link elements in your XML sitemap to add,
 add_filter( 'wpseo_sitemap_urlset', function( $urlset ) { 
   return str_replace( '>', ' xmlns:xhtml="http://www.w3.org/1999/xhtml">', $urlset );
 }, 1, 10 );
-```
-
-### Filter the sitemap URL
-```php
-/**
- * Allows filtering of the XSL URL used in the current environment.
- *
- * @param string $current_url The current XSL URL.
- */
-add_filter( 'wpseo_sitemap_public_url', function ( $current_url ) {
-  return 'https://another-url.com/main-sitemap.xml';
-} );
 ```

@@ -313,6 +313,7 @@ module.exports = {
 						"features/yoast-seo-abilities/feature-toggles",
 						"features/yoast-seo-abilities/site-representation",
 						"features/yoast-seo-abilities/blocked-bots",
+						"features/yoast-seo-abilities/redirects",
 					],
 				},
 			],

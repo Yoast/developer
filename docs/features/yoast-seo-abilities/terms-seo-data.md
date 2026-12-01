@@ -30,7 +30,7 @@ Each ability declares a set of [behavior annotations](overview.md#annotations) a
 ## Identifying the term
 Both abilities accept a `term_id` (an integer of 1 or higher) or a `permalink` (the term archive's URL) to locate the term. At least one identifier is required.
 
-Term IDs are unique across taxonomies in WordPress, so the ID alone is always sufficient to identify a term. A `permalink` is matched exactly against the permalink Yoast SEO has stored for the term, without any WordPress URL resolution, so it must be the term archive's exact URL. A permalink that belongs to a post, author, or other archive returns a not-found error.
+Term IDs are unique across taxonomies in WordPress, so the ID alone is always sufficient to identify a term. A `permalink` is matched exactly against the permalink Yoast SEO has stored for the term, without any WordPress URL resolution. Provide the full URL exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Relative URLs are not supported. A permalink that belongs to a post, author, or other archive returns a not-found error.
 
 Unlike `get-post-seo-data`, neither ability accepts a `title` search: both always target a single term.
 
@@ -44,7 +44,7 @@ Reads the SEO data for a single taxonomy term.
 Provide at least one of the following:
 
 * `term_id` – the ID of the term to retrieve. An integer of 1 or higher.
-* `permalink` – the permalink (URL) of the term archive to retrieve.
+* `permalink` – the full permalink (URL) of the term archive to retrieve, exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Relative URLs are not supported.
 
 ### Output
 Returns a single [term SEO data object](#the-term-seo-data-object). Unlike `get-post-seo-data`, the object is not wrapped in an array.
@@ -79,6 +79,7 @@ Doing so might yield the following result:
     "canonical_rendered": "https://example.com/category/recipes/",
     "is_cornerstone": false,
     "noindex": null,
+    "noindex_rendered": false,
     "open_graph_title": null,
     "open_graph_title_rendered": "Recipes",
     "open_graph_description": null,
@@ -99,7 +100,7 @@ Updates the SEO data for a single taxonomy term.
 Only the fields you provide are changed; every other field is left untouched. A provided empty value (`""` or `null`, depending on the field) clears that field and lets Yoast SEO fall back to its default.
 
 ### Input
-Identify the term with `term_id` **or** `permalink`, then provide any of the writable fields you want to change:
+Identify the term with `term_id` **or** `permalink`. For `permalink`, pass the full URL exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Then provide any of the writable fields you want to change:
 
 * `seo_title` – the custom SEO title. A string, or `null` to clear it and fall back to the default template.
 * `meta_description` – the custom meta description. A string, or `null` to clear it.
@@ -167,6 +168,7 @@ Both abilities return the same object. Its fields are:
 | `canonical_rendered` | string \| null | The canonical URL as output on the front end: the custom value when set, otherwise the term archive permalink. |
 | `is_cornerstone` | boolean | Whether the term is marked as cornerstone content. |
 | `noindex` | boolean \| null | Whether search engines are told not to index this term archive. `true` means noindex, `false` forces indexing, `null` means the taxonomy default applies. |
+| `noindex_rendered` | boolean \| null | Whether search engines are actually told not to index this term archive, as output on the front end. |
 | `open_graph_title` | string \| null | The custom Open Graph title. |
 | `open_graph_title_rendered` | string \| null | The Open Graph title as output on the front end. |
 | `open_graph_description` | string \| null | The custom Open Graph description. |
@@ -179,7 +181,7 @@ Both abilities return the same object. Its fields are:
 | `readability_score` | string | The result of the readability analysis when the term was last saved. |
 | `inclusive_language_score` | string | The result of the inclusive language analysis when the term was last saved. |
 
-The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with snippet variables expanded. It is `null` when nothing is output. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
+The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with snippet variables expanded. A rendered title, description, or canonical URL is `null` when nothing is output. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
 
 ## Full definition
 A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:
@@ -204,7 +206,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             },
             "permalink": {
                 "type": "string",
-                "description": "The permalink (URL) of the term archive to retrieve."
+                "description": "The full permalink (URL) of the term archive to retrieve, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
             }
         }
     },
@@ -242,7 +244,11 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             },
             "noindex": {
                 "type": ["boolean", "null"],
-                "description": "Whether search engines are told not to index this term archive. true means noindex (the archive is excluded from search results); false means the archive is forced to be indexed; null means no setting is stored and the taxonomy default applies."
+                "description": "Whether search engines are told not to index this term archive. true means noindex (the archive is excluded from search results); false means the archive is forced to be indexed; null means no setting is stored and the taxonomy default applies. The rendered companion field carries whether the archive is actually noindexed."
+            },
+            "noindex_rendered": {
+                "type": ["boolean", "null"],
+                "description": "Whether search engines are actually told not to index this term archive, as output on the front end."
             }
         }
     },
@@ -280,7 +286,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             },
             "permalink": {
                 "type": "string",
-                "description": "The permalink (URL) of the term archive to update."
+                "description": "The full permalink (URL) of the term archive to update, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
             },
             "seo_title": {
                 "type": ["string", "null"],
@@ -347,6 +353,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             "canonical": { "type": ["string", "null"] },
             "canonical_rendered": { "type": ["string", "null"] },
             "noindex": { "type": ["boolean", "null"] },
+            "noindex_rendered": { "type": ["boolean", "null"] },
             "ai_generate_hint": {
                 "type": "string",
                 "description": "A hint about Yoast AI Generate to relay to the user. Only present when a title or description field was updated on a site without Yoast SEO Premium. Meant to be assisting users that seek SEO-optimised titles and descriptions."

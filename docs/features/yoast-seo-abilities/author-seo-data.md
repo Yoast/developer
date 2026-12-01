@@ -14,10 +14,10 @@ Yoast SEO registers two abilities to work with the SEO data of individual author
 | `yoast-seo/get-author-seo-data` | Read-only | The SEO data object for the author archive |
 | `yoast-seo/update-author-seo-data` | Write | The updated SEO data object for the author archive |
 
-Both are listed at `/wp-json/wp-abilities/v1/abilities?category=yoast-seo`.
-
 ## Permissions
-Both abilities are gated behind the `edit_users` capability (the standard WordPress capability that lets a user edit other users' profiles). This matches the author SEO fields in the WordPress user profile screen, which are only shown to users with that capability. The Yoast SEO management capability (`wpseo_manage_options`) does not grant access to these abilities.
+Like the [Post's SEO data](posts-seo-data.md) abilities, these two abilities are gated behind the advanced metadata capability (`wpseo_edit_advanced_metadata`). On top of that, they require the `edit_users` capability (the standard WordPress capability that lets a user edit other users' profiles), because the WordPress user profile screen only shows the author SEO fields to users with that capability.
+
+A user needs both capabilities. The Yoast SEO management capability (`wpseo_manage_options`) satisfies the advanced metadata requirement, but it does not replace `edit_users`.
 
 Per-user edit access is always enforced: only users the current user is allowed to edit can be read or updated.
 
@@ -29,21 +29,29 @@ Each ability declares a set of [behavior annotations](overview.md#annotations) a
 | `yoast-seo/get-author-seo-data` | Yes | No | Yes |
 | `yoast-seo/update-author-seo-data` | No | Not declared (`null`) | Yes |
 
-`update-author-seo-data` is not read-only since it writes author data. Its destructive hint is left undeclared (`null`) rather than `false`: although the ability only edits Yoast's SEO metadata fields for the author archive, writing a field overwrites its previous value and a provided empty value clears it, so some data loss is possible. It is idempotent because sending the same request again leaves the author archive in the same state.
+`update-author-seo-data` only edits Yoast's SEO metadata fields for the author archive and never touches the user's account details, such as the name or email address.
 
 ## Identifying the author
-Both abilities accept `user_id` (an integer of 1 or higher) or `permalink` (the full URL of the author archive) to locate the user.
+Both abilities accept a `user_id` (an integer of 1 or higher) or a `permalink` (the full URL of the author archive) to locate the user. At least one identifier is required.
 
-Provide the full permalink exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Relative URLs are not supported.
+Provide the full permalink exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Relative URLs are not supported. A permalink that belongs to a post, a term, or another archive returns a not-found error.
 
 ### Identifier precedence
-When both are provided, `user_id` takes precedence. `permalink` is then ignored, with no cross-check against the located user. Send a single identifier per request to avoid ambiguity.
+When both identifiers are provided, `user_id` wins and `permalink` is ignored: it is not cross-checked, even when it points to a different user, and a `user_id` that doesn't resolve returns a not-found error without falling back to the `permalink`. To avoid editing the wrong user, send a single identifier per request.
+
+### Unavailable author archives
+In the following cases, the SEO data of an author archive has no effect, so both abilities return an error, and `update-author-seo-data` saves nothing:
+
+| Error code | When |
+|---|---|
+| `yoast_seo_author_archives_disabled` | Author archives are disabled in the Yoast SEO settings. Enable them first. |
+| `yoast_seo_author_archive_excluded` | The author archive of the user is not shown to search engines, for example because the user has no posts. |
 
 ## `get-author-seo-data`
 Reads the SEO data for a single author archive.
 
 ### Input
-Provide exactly one of the following:
+Provide at least one of the following:
 
 * `user_id` – the WordPress user ID. An integer of 1 or higher.
 * `permalink` – the full URL of the author archive (e.g. `https://example.com/author/jane/`).
@@ -88,8 +96,8 @@ Only the fields you provide are changed; every other field is left untouched. A 
 ### Input
 Identify the user with `user_id` **or** `permalink`, then provide any of the writable fields you want to change:
 
-* `seo_title` – the custom SEO title for the author archive. A string, or `null` to clear it and fall back to the default template.
-* `meta_description` – the custom meta description for the author archive. A string, or `null` to clear it.
+* `seo_title` – the custom SEO title for the author archive. A string, or `null` or an empty string to clear it and fall back to the default template.
+* `meta_description` – the custom meta description for the author archive. A string, or `null` or an empty string to clear it.
 * `noindex` – whether search engines should be told not to index this author archive. `true` sets noindex (the archive is excluded from search results); `false` removes the per-user override and lets the author archive appear in results. Note: when the site settings set all author archives to noindex, that site-wide setting applies regardless of this per-user value.
 
 ### Output
@@ -148,7 +156,7 @@ Both abilities return the same object. Its fields are:
 | `noindex` | boolean | Whether search engines are told not to index this author archive. `true` means noindex. When the site settings set all author archives to noindex, that setting applies regardless of this per-user value. |
 | `noindex_rendered` | boolean \| null | Whether search engines are actually told not to index this author archive, as output on the front end. |
 
-The `*_rendered` companion of a field carries the value as actually output on the front end, with defaults and templates applied. It is `null` when nothing is output. This lets you distinguish what is stored per-user from what a visitor and search engine actually see.
+The `*_rendered` companion of a field carries the value as actually output on the front end, with defaults and templates applied. A rendered title or description is `null` when nothing is output. This lets you distinguish what is stored per-user from what visitors and search engines actually see.
 
 ## Full definition
 A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:

@@ -73,7 +73,7 @@ Assuming that an AI agent is connected to a WordPress-enabled MCP site (details 
 * _"Do you see the readability of my recent content going upwards or downwards?"_
 * _"I want to know if I have content on my site that uses non-inclusive language. If there's indeed not inclusive language in my content, do you see a correlation between the subjects covered?"_
 
-Beyond reading analysis scores, the agent can also read and update the SEO data of individual posts and terms, the SEO settings of archives and special pages, and the author schema settings of users:
+Beyond reading analysis scores, the agent can also read and update the SEO data of individual posts and terms, the SEO settings of archives and special pages, the author schema settings of users, and the SEO data of individual author archives:
 * _"Show me the SEO settings for the post at https://example.com/homemade-sourdough-bread/. Is it set to be indexed?"_
 * _"Write a meta description of at most 155 characters for the post with ID 42, making sure it includes its focus keyphrase."_
 * _"Mark my post about sourdough bread as cornerstone content and set its canonical URL to https://example.com/sourdough/."_
@@ -82,14 +82,11 @@ Beyond reading analysis scores, the agent can also read and update the SEO data 
 * _"Make the titles of my author archives and my Books archive more descriptive."_
 * _"Hide the date archives from search engines."_
 * _"Update the LinkedIn profile for user ID 3 to https://www.linkedin.com/in/jane-doe/."_
-* Or even a bulk fetch and update of posts: _"Get me the SEO titles of all posts about hiking boots and noindex the ones without a custom SEO title."_
-
-See [Post's SEO data](posts-seo-data.md#update-post-seo-data), [Term's SEO data](terms-seo-data.md#update-term-seo-data), [Archives' and special pages' SEO settings](archives-and-special-pages-seo-settings.md#update-archive-and-special-page-seo-settings), and [Author schema](author-schema.md#input) for the full lists of fields the agent can read and update.
-
-The same pattern extends to author archives with the [Author SEO data](author-seo-data.md) abilities:
 * _"Get the SEO settings for the author archive at https://example.com/author/jane/ and tell me whether it's being indexed."_
 * _"Set a custom meta description for the author archive of user 7."_
-* _"Noindex the author archive of this contributor since they publish very little content."_
+* Or even a bulk fetch and update of posts: _"Get me the SEO titles of all posts about hiking boots and noindex the ones without a custom SEO title."_
+
+See [Post's SEO data](posts-seo-data.md#update-post-seo-data), [Term's SEO data](terms-seo-data.md#update-term-seo-data), [Archives' and special pages' SEO settings](archives-and-special-pages-seo-settings.md#update-archive-and-special-page-seo-settings), [Author schema](author-schema.md#input), and [Author SEO data](author-seo-data.md#update-author-seo-data) for the full lists of fields the agent can read and update.
 
 That way, Yoast SEO exposes both the results of its analyses and the SEO data of individual posts to authenticated AI agents. This allows users to exploit AI capabilities to easily navigate through useful SEO data of their website and create reports, map out plans and perform SEO-related actions accordingly.
 

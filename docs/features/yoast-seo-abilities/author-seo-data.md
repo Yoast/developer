@@ -98,7 +98,7 @@ Identify the user with `user_id` **or** `permalink`, then provide any of the wri
 
 * `seo_title` – the custom SEO title for the author archive. A string, or `null` or an empty string to clear it and fall back to the default template.
 * `meta_description` – the custom meta description for the author archive. A string, or `null` or an empty string to clear it.
-* `noindex` – whether search engines should be told not to index this author archive. `true` sets noindex (the archive is excluded from search results); `false` removes the per-user override and lets the author archive appear in results. Note: when the site settings set all author archives to noindex, that site-wide setting applies regardless of this per-user value.
+* `noindex` – whether search engines should be told not to index this author archive. `true` sets noindex (the archive is excluded from search results); `false` removes the per-user override and lets the author archive appear in results. Note: when the [site-wide author archive settings](archives-and-special-pages-seo-settings.md) set all author archives to noindex, that site-wide setting applies regardless of this per-user value.
 
 ### Output
 Returns the single, updated [author SEO data object](#the-author-seo-data-object), reflecting the state of the author archive after the update.

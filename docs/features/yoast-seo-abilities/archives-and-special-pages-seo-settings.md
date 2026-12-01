@@ -42,6 +42,7 @@ Each set of settings belongs to a `target`: the pages it applies to. These are t
 Some pages are not covered by these abilities, as their SEO data is set elsewhere:
 
 * **Category, tag, and other taxonomy archives** are set per term with the [Term's SEO data](terms-seo-data.md) abilities.
+* **The archive of a single author** is set per user with the [Author SEO data](author-seo-data.md) abilities. The `author_archives` target holds the settings that all author archives share.
 * **A static homepage**, when `Settings` → `Reading` → `Your homepage displays` is set to a static page, is a regular page whose SEO data is set with the [Post's SEO data](posts-seo-data.md) abilities. Its URL resolves to that page.
 * **The WooCommerce product archive**, with WooCommerce active, takes its SEO data from the Shop page, which is set with the [Post's SEO data](posts-seo-data.md) abilities.
 * **Content types without an archive**, or excluded from Yoast SEO's indexables, have no `post_type_archive` target.

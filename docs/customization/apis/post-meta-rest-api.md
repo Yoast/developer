@@ -37,7 +37,7 @@ The following rules apply to every key:
 
 * **Type.** Every value is a string. The REST API rejects other types, so send `"1"` and not `1`.
 * **Access.** Reading and writing a key requires the `edit_post` capability for that post.
-* **Advanced and Schema groups.** If **Restrict advanced settings for authors** is on in the Yoast SEO settings under **Site basics**, then the keys in these two groups also require the `wpseo_edit_advanced_metadata` capability.
+* **Advanced and Schema groups.** If **Restrict advanced settings for authors** is on in the Yoast SEO settings under **Site basics**, then the keys in these two groups also require the `wpseo_edit_advanced_metadata` or the `wpseo_manage_options` capability.
 * **Defaults.** For a key without a stored value, the response contains the default value of that key. Yoast SEO deletes a stored value that equals the default.
 * **Sanitization.** Yoast SEO passes every value through `WPSEO_Meta::sanitize_post_meta()`.
 
@@ -47,7 +47,7 @@ If your plugin stores its own values next to the Yoast SEO values, or reads the 
 
 ### Register your fields with Yoast SEO
 
-To add a field, use the `add_extra_wpseo_meta_fields` filter. Yoast SEO registers every field from that filter for the REST API. For a field in the `general`, `advanced`, `schema`, or `social` group, Yoast SEO also renders a hidden form field in the metabox.
+To add a field, use the `add_extra_wpseo_meta_fields` filter. Yoast SEO registers every field from that filter for the REST API, except a field that is defined with `'type' => null`. That type marks an internal value that your code stores on the server. For a field in the `general`, `advanced`, `schema`, or `social` group, Yoast SEO also renders a hidden form field in the metabox.
 
 A field that you add only through `wpseo_metabox_entries_<tab>` gets a hidden form field but no REST API registration, so the block editor can't save it when the metabox is off.
 

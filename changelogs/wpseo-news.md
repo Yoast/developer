@@ -1,3 +1,20 @@
+## 13.4
+
+Release date: 2026-12-02
+
+#### Enhancements
+
+* Adds REST API meta support to the News SEO sidebar fields (`newssitemap-robots-index`, `newssitemap-stocktickers`) so they can be saved via the block editor's `core/editor` store when the `wpseo_disable_metabox_in_block_editor` filter is active.
+* Replaces the XSLT stylesheet of the XML News sitemap with a CSS one.
+
+#### Other
+
+* Drops compatibility with PHP 7.2 and 7.3.
+* Sets the minimum required Yoast SEO version to 29.0.
+* Sets the minimum supported WordPress version to 7.0.
+* Sets the _WordPress tested up to_ version to 6.8.
+* Sets the _WordPress tested up to_ version to 7.2.
+
 ## 13.3
 
 Release date: 2025-02-04

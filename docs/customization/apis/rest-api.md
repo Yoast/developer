@@ -58,6 +58,8 @@ Both the *prefabricated* and *raw* responses may be altered by filtering the res
 ### Can I use this API to *update* data?
 The Yoast REST API is currently read-only, and doesn't currently support `POST` or `PUT` calls to update the data.
 
+From Yoast SEO 29.0, you can read and update the Yoast SEO post meta of a post through the `meta` property of the WordPress REST API. For more information, see [Post meta in the WordPress REST API](post-meta-rest-api.md).
+
 ### Why does the API return a 404 status for an existing page?
 In some cases, you may find that the API returns a `404` status for an existing post, resource or URL.
 

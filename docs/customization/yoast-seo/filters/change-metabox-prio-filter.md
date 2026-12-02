@@ -15,6 +15,8 @@ Accepted values for metabox priority are (in order of appearance)[^1]:
 
 In most cases, `core` will already put the metabox below important metaboxes for you, for instance if you're using WooCommerce.
 
+This filter applies only where Yoast SEO shows its metabox. If the [`wpseo_disable_metabox_in_block_editor` filter](disable-metabox-in-block-editor-filter.md) returns `true`, then the block editor has no Yoast SEO metabox.
+
 ## Lower metabox priority
 
 The example below shows how to lower the priority of the metabox.

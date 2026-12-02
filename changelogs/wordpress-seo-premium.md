@@ -4,6 +4,9 @@ Release date: 2026-12-02
 
 #### Enhancements
 
+Yoast SEO 29.0 brings more enhancements and bugfixes. [Find more information about our software releases and updates here](https://yoa.st/releases).
+
+* Makes related keyphrases, synonyms, and internal linking suggestions work in sidebar-only mode. Learn more [in our developer portal](https://developer.yoast.com/customization/yoast-seo/filters/disable-metabox-in-block-editor-filter/).
 * Introduces a Yoast ability that lets agents retrieve information about existing Yoast SEO redirections.
 * Makes related keyphrases, synonyms, and words-for-linking fields compatible with the `wpseo_disable_metabox_in_block_editor` filter by persisting them via the REST API instead of metabox hidden fields when the filter is active.
 

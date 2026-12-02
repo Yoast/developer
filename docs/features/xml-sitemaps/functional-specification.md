@@ -97,8 +97,9 @@ E.g., `post-sitemap.xml`, `post-sitemap2.xml`, `custom_taxonomy_name-sitemap.xml
 
 Requests to sitemaps where `{{n}}` is `1` or `0` should trigger a 301 redirect to remove `{{n}}` (e.g., requests to `post-sitemap1.xml` and `post-sitemap0.xml` should redirect to `post-sitemap.xml`).
 
-### XSL stylesheets
-Sitemap indexes and individual sitemaps reference an XSL file, which provides the layout and styling configurations for the page.
+### Stylesheet
+
+The sitemap index and individual XML sitemaps include a processing instruction that references a CSS stylesheet (`main-sitemap.css`), which controls the layout and styling when a browser opens the sitemap. Unlike the XSL stylesheet it replaces, a CSS stylesheet does not have to share the sitemap's origin for browsers to apply it. Yoast SEO nevertheless serves it from the same domain as the sitemap where it can: on sites where `home_url` and `site_url` differ, or where the plugin directory is on a different domain, a WordPress rewrite rule routes the stylesheet through `home_url`.
 
 ## Indexing controls
 XML sitemaps do not need to be indexed by search engines in order to be read or parsed. Therefore, a `x-robots-tag` HTTP header with a value of `noindex, follow` should returned with all XML sitemap responses.
@@ -144,7 +145,7 @@ For each page which contains video, the sitemap contains a `<url>` wrapper, with
 * **(Optional)** `family_friendly` is a boolean value, configured in the video embed UI
 * **(Optional)** `uploader` is the name of the person who uploaded the video, with optional info property referencing a profile/homepage
 
-The video XML sitemap uses a dedicated XSL file.
+The video XML sitemap uses a dedicated CSS file.
 
 ### News sitemaps
 Our [News SEO for WordPress plugin](https://yoast.com/features/news-seo/) adds an additional *news sitemap* (at `news-sitemap.xml`, and included in the sitemap index) which contains information news articles published on the site.
@@ -176,7 +177,7 @@ The sitemap contains a `<url>` wrapper, with a `<loc>` value (the canonical URL 
 * **(Optional)** An `image:image` property should be output for each image in / associated with a page, with:
   * A `loc` property (referencing the absolute URL of the image)
 
-The news XML sitemap uses a dedicated XSL file.
+The news XML sitemap uses a dedicated CSS file.
 
 :::info
 

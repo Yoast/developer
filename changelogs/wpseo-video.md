@@ -1,3 +1,26 @@
+## 15.4
+
+Release date: 2026-12-02
+
+#### Enhancements
+
+* Adds REST API meta support to `VideoFields` so that video post meta (thumbnail, duration, tags, disable, rating, not-family-friendly) can be saved via the block editor's `core/editor` store when the `wpseo_disable_metabox_in_block_editor` filter is active.
+* Replaces the XSLT stylesheet of the XML video sitemap with a CSS one.
+
+#### Bugfixes
+
+* Fixes a bug where a self-hosted video was not detected when a start time was added to its address, which happened with Elementor's atomic Video element.
+* Fixes a bug where a tampered reply from the Viddler service could create PHP objects on the site when a post containing a Viddler video was saved.
+* Fixes a bug where a video was not detected when it was added with Elementor's atomic YouTube element.
+* Fixes a bug where the translations for the texts in the editor were missing from the plugin zip.
+
+#### Other
+
+* Removes support for Viddler videos, as the Viddler service no longer exists.
+* Sets the minimum required Yoast SEO version to 29.0.
+* Sets the minimum supported WordPress version to 7.0.
+* Sets the _WordPress tested up to_ version to 7.2.
+
 ## 15.3
 
 Release date: 2026-09-15

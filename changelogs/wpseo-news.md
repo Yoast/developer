@@ -12,7 +12,6 @@ Release date: 2026-12-02
 * Drops compatibility with PHP 7.2 and 7.3.
 * Sets the minimum required Yoast SEO version to 29.0.
 * Sets the minimum supported WordPress version to 7.0.
-* Sets the _WordPress tested up to_ version to 6.8.
 * Sets the _WordPress tested up to_ version to 7.2.
 
 ## 13.3

@@ -97,4 +97,4 @@ Every ability declares structured input and output schemas providing consumers a
 
 ## Prerequisites
 * WordPress 6.9 or higher.
-* [Indexables](/features/indexables/functional-specification.md) should be enabled and fully built.
+* For the [Analysis scores](analysis-scores.md), [Post's SEO data](posts-seo-data.md), [Term's SEO data](terms-seo-data.md), and [Author SEO data](author-seo-data.md) abilities, [indexables](/features/indexables/functional-specification.md) should be enabled and fully built. The other abilities don't use them.

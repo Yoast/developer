@@ -68,6 +68,8 @@ A provided list replaces the current one, and an empty list clears it. List item
 
 Returns the full set of author schema settings for the user after the update, keyed by field name, plus the `user_id`. This includes the Yoast SEO Premium fields when Premium is active. When a field could not be saved as provided — for example because a social profile URL is invalid, or because pronouns cannot be set on this site — an extra `warning` field is included in the response explaining which fields were not saved.
 
+When the `user_id` doesn't match an existing user, the ability returns a 404 error with the code `yoast_seo_user_not_found` and saves nothing.
+
 ### Usage
 
 To read the current author schema settings of the user with ID 3 without changing anything:
@@ -137,7 +139,7 @@ When a field cannot be saved, the response includes a `warning`:
 
 ## Full definition
 
-A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of the ability:
+A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of the ability. The following example is shortened and leaves out some of the field descriptions:
 
 ```json
 {
@@ -171,7 +173,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             "tumblr": { "type": "string" },
             "twitter": {
                 "type": "string",
-                "description": "The X username of the user. A leading @ is removed, and an X profile URL is also accepted and saved as the username."
+                "description": "The X username of the user. A leading @ is removed, and an X profile URL is also accepted and saved as the username. It is also used in the X card meta tags: as the creator of the user's posts, and as the site's X account when the site represents this user."
             },
             "youtube": { "type": "string" },
             "wikipedia": { "type": "string" }

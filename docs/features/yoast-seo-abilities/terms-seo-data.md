@@ -14,6 +14,8 @@ Yoast SEO registers two abilities to work with the SEO data of individual taxono
 | `yoast-seo/get-term-seo-data` | Read-only | The SEO data object for the matched term |
 | `yoast-seo/update-term-seo-data` | Write | The updated SEO data object for the term |
 
+Neither ability is available on non-production environments, where Yoast SEO's indexables, which the SEO data is read from and written to, aren't built by default. On those environments, both are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
+
 ## Permissions
 Like the [Post's SEO data](posts-seo-data.md) abilities, these two abilities are gated behind the advanced metadata capability (`wpseo_edit_advanced_metadata`), the same capability that gates the advanced and schema fields in the editor. On top of that, per-term edit access is always enforced: only terms the current user is allowed to edit are ever returned or updated.
 
@@ -184,7 +186,7 @@ Both abilities return the same object. Its fields are:
 The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with replacement variables expanded. A rendered title, description, or canonical URL is `null` when nothing is output. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
 
 ## Full definition
-A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:
+A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability. The following examples are shortened and leave out some of the field descriptions:
 
 <Tabs>
 <TabItem value="get" label="Get">

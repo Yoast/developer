@@ -17,7 +17,7 @@ All three take the same input and return the same shape, with one exception: the
 | `yoast-seo/get-readability-scores` | Readability analysis score | – | Yes |
 | `yoast-seo/get-inclusive-language-scores` | Inclusive language analysis score | – | **No** |
 
-Each ability is only available when the analysis it reports on is enabled, both site-wide and in the current user's profile. Otherwise it is left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling it returns an error. None of the three are available on non-production environments, where Yoast SEO's indexables, which the scores are read from, aren't built by default.
+Each ability is only available when the analysis it reports on is enabled, both site-wide and in the current user's profile. All three are also only available when Yoast SEO [builds its indexables](/features/indexables/filters.md#disabling-indexables-completely), which it doesn't do by default on non-production environments. An ability that isn't available is left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling it returns an error.
 
 ## Annotations
 Each ability declares a set of [behavior annotations](overview.md#annotations) as hints for AI agents and other MCP clients. All three score abilities share the same values:

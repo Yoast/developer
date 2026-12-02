@@ -14,6 +14,8 @@ Yoast SEO registers two abilities to work with the SEO data of individual author
 | `yoast-seo/get-author-seo-data` | Read-only | The SEO data object for the author archive |
 | `yoast-seo/update-author-seo-data` | Write | The updated SEO data object for the author archive |
 
+Both abilities are only available when Yoast SEO [builds its indexables](/features/indexables/filters.md#disabling-indexables-completely), which it doesn't do by default on non-production environments. Otherwise, they are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
+
 ## Permissions
 Like the [Post's SEO data](posts-seo-data.md) abilities, these two abilities are gated behind the advanced metadata capability (`wpseo_edit_advanced_metadata`). On top of that, they require the `edit_users` capability (the standard WordPress capability that lets a user edit other users' profiles), because the WordPress user profile screen only shows the author SEO fields to users with that capability.
 
@@ -159,7 +161,7 @@ Both abilities return the same object. Its fields are:
 The `*_rendered` companion of a field carries the value as actually output on the front end, with defaults and templates applied. A rendered title or description is `null` when nothing is output. This lets you distinguish what is stored per-user from what visitors and search engines actually see.
 
 ## Full definition
-A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:
+A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability. The following examples are shortened and leave out some of the field descriptions:
 
 <Tabs>
 <TabItem value="get" label="Get">

@@ -120,14 +120,6 @@ Responses include cache control headers with a 5-minute (300 seconds) cache dura
 Cache-Control: max-age=300
 ```
 
-**robots.txt Integration:**
-
-The schemamap is automatically referenced in your site's `robots.txt`:
-
-```
-Sitemap: https://example.com/wp-json/yoast/v1/schema-aggregator/get-xml
-```
-
 **Example Request:**
 
 ```bash

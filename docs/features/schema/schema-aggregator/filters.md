@@ -28,7 +28,6 @@ The Schema Aggregator provides WordPress filters that allow you to customize its
 | [`wpseo_article_enhance_article_body_fallback`](#article-body-fallback) | Article Enhancement | Include body when no excerpt                                     |
 | [`wpseo_person_enhance_config_{key}`](#person-enhancement-configuration) | Person Enhancement  | Configure person enhancement settings                            |
 | [`wpseo_person_enhance_{enhancement}`](#person-enhancement-toggles) | Person Enhancement  | Toggle person enhancements (person_job_title)                    |
-| [`wpseo_disable_robots_schemamap`](#robotstxt-integration) | Robots.txt          | Disable schemamap in robots.txt                                  |
 
 ## Post Type Configuration
 
@@ -285,7 +284,7 @@ function custom_cache_ttl( $ttl ) {
 
 ## Schemamap Configuration
 
-The schemamap is an XML sitemap that lists all available schema endpoints. It's automatically referenced in your site's `robots.txt`.
+The schemamap is an XML sitemap that lists all available schema endpoints.
 
 ### wpseo_schema_aggregator_schemamap_changefreq
 
@@ -675,29 +674,7 @@ Use the `wpseo_person_enhance_{enhancement}` filter pattern to enable or disable
 add_filter( 'wpseo_person_enhance_person_job_title', '__return_false' );
 ```
 
-## Robots.txt Integration
-
-By default, the schemamap is automatically referenced in your site's `robots.txt` file. You can disable this integration if needed.
-
-### wpseo_disable_robots_schemamap
-
-Disable the schemamap reference in robots.txt.
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$disable` | bool | Whether to disable robots.txt integration |
-
-**Default Value:** `false`
-
-**Example:**
-
-```php
-add_filter( 'wpseo_disable_robots_schemamap', '__return_true' );
-```
-
-### Development Environment Configuration
+## Development Environment Configuration
 
 Disable caching and adjust settings for easier development:
 
@@ -714,11 +691,6 @@ add_filter( 'wpseo_schema_aggregator_cache_enabled', function( $enabled ) {
 // Smaller pagination for faster testing.
 add_filter( 'wpseo_schema_aggregator_per_page', function() {
 	return defined( 'WP_DEBUG' ) && WP_DEBUG ? 10 : 1000;
-} );
-
-// Don't add schemamap to robots.txt in development.
-add_filter( 'wpseo_disable_robots_schemamap', function() {
-	return defined( 'WP_DEBUG' ) && WP_DEBUG;
 } );
 ```
 

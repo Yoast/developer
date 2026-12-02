@@ -14,7 +14,7 @@ Yoast SEO registers two abilities to work with the SEO data of individual posts 
 | `yoast-seo/get-post-seo-data` | Read-only | An array of SEO data objects, one per matched post |
 | `yoast-seo/update-post-seo-data` | Write | The updated SEO data object for the post |
 
-Neither ability is available on non-production environments, where Yoast SEO's indexables, which the SEO data is read from and written to, aren't built by default. On those environments, both are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
+Both abilities are only available when Yoast SEO [builds its indexables](/features/indexables/filters.md#disabling-indexables-completely), which it doesn't do by default on non-production environments. Otherwise, they are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
 
 ## Permissions
 Unlike the [Analysis scores](analysis-scores.md) abilities, which are gated behind the Yoast SEO management capability (`wpseo_manage_options`), these two abilities are gated behind the advanced metadata capability (`wpseo_edit_advanced_metadata`), the same capability that gates the advanced and schema fields in the editor. On top of that, per-post edit access is always enforced: only posts the current user is allowed to edit are ever returned or updated.

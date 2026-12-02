@@ -14,7 +14,7 @@ Yoast SEO registers two abilities to work with the SEO data of individual author
 | `yoast-seo/get-author-seo-data` | Read-only | The SEO data object for the author archive |
 | `yoast-seo/update-author-seo-data` | Write | The updated SEO data object for the author archive |
 
-Neither ability is available on non-production environments, where Yoast SEO's indexables, which the SEO data is read from and written to, aren't built by default. On those environments, both are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
+Both abilities are only available when Yoast SEO [builds its indexables](/features/indexables/filters.md#disabling-indexables-completely), which it doesn't do by default on non-production environments. Otherwise, they are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
 
 ## Permissions
 Like the [Post's SEO data](posts-seo-data.md) abilities, these two abilities are gated behind the advanced metadata capability (`wpseo_edit_advanced_metadata`). On top of that, they require the `edit_users` capability (the standard WordPress capability that lets a user edit other users' profiles), because the WordPress user profile screen only shows the author SEO fields to users with that capability.

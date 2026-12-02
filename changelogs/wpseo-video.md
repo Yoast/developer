@@ -4,7 +4,7 @@ Release date: 2026-12-02
 
 #### Enhancements
 
-* Adds REST API meta support to `VideoFields` so that video post meta (thumbnail, duration, tags, disable, rating, not-family-friendly) can be saved via the block editor's `core/editor` store when the `wpseo_disable_metabox_in_block_editor` filter is active.
+* Makes a post’s video settings work in sidebar-only mode. Learn more [in our developer portal](https://developer.yoast.com/customization/yoast-seo/filters/disable-metabox-in-block-editor-filter/). 
 * Replaces the XSLT stylesheet of the XML video sitemap with a CSS one.
 
 #### Bugfixes

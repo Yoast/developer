@@ -7,7 +7,7 @@ description: This documentation explains the abilities that read and update the 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Yoast SEO registers two abilities to work with the SEO data of individual posts: one to read it and one to update it.
+Yoast SEO registers two abilities to work with the SEO data of individual posts of any post type: one to read it and one to update it.
 
 | Ability | Type | Returns |
 |---|---|---|
@@ -29,6 +29,8 @@ Each ability declares a set of [behavior annotations](overview.md#annotations) a
 
 ## Identifying the post
 Both abilities accept a `post_id` (an integer of 1 or higher) or a `permalink` (the post's URL) to locate the post. At least one identifier is required.
+
+A `permalink` is matched exactly against the permalink Yoast SEO has stored for the post, without any WordPress URL resolution. Provide the full URL exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Relative URLs are not supported.
 
 When the homepage is a static page, its URL (the home URL, like `https://example.com/`) resolves to that page. When the homepage shows the latest posts, it is not a post: its SEO settings are read and updated with the [Archives' and special pages' SEO settings](archives-and-special-pages-seo-settings.md) abilities instead.
 
@@ -52,11 +54,11 @@ Reads the SEO data for one or more posts.
 Provide at least one of the following:
 
 * `post_id` – the ID of the post to retrieve. An integer of 1 or higher.
-* `permalink` – the permalink (URL) of the post to retrieve.
-* `title` – keywords to search for in post titles. 
-  * Pass a single phrase, or a comma-separated list to search for several titles at once. 
-  * Each value is matched as a whole phrase against the post title, and a post matching any value is returned. 
-  * At most 10 phrases are used per request; any beyond the first 10 are ignored. 
+* `permalink` – the full permalink (URL) of the post to retrieve, exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Relative URLs are not supported.
+* `title` – keywords to search for in post titles. Every post type is searched.
+  * Pass a single phrase, or a comma-separated list to search for several titles at once.
+  * Each value is matched as a whole phrase against the breadcrumb title of the post when a custom one is set, otherwise the post title, and a post matching any value is returned.
+  * At most 10 phrases are used per request; any beyond the first 10 are ignored.
   * Results are paginated to 10 entities per page.
 * `page` – the page of title-search results to return, 1-based and defaulting to 1. 
   * Matches are ordered most recently modified first, so request a later page to reach older matches. 
@@ -103,6 +105,7 @@ Doing so might yield the following result:
         "canonical_rendered": "https://example.com/homemade-sourdough-bread/",
         "is_cornerstone": true,
         "noindex": null,
+        "noindex_rendered": false,
         "nofollow": false,
         "noimageindex": false,
         "noarchive": false,
@@ -116,7 +119,9 @@ Doing so might yield the following result:
         "twitter_description": null,
         "twitter_description_rendered": "A step-by-step guide to baking sourdough at home.",
         "schema_page_type": null,
+        "schema_page_type_rendered": ["WebPage"],
         "schema_article_type": null,
+        "schema_article_type_rendered": ["Article"],
         "seo_score": "good",
         "readability_score": "ok",
         "inclusive_language_score": "good"
@@ -130,7 +135,7 @@ Updates the SEO data for a single post.
 Only the fields you provide are changed; every other field is left untouched. A provided empty value (`""` or `null`, depending on the field) clears that field and lets Yoast SEO fall back to its default.
 
 ### Input
-Identify the post with `post_id` **or** `permalink` (a `title` search is not accepted here), then provide any of the writable fields you want to change:
+Identify the post with `post_id` **or** `permalink` (a `title` search is not accepted here). For `permalink`, pass the full URL exactly as the site outputs it, including the protocol (`http` or `https`) and any trailing slash. Then provide any of the writable fields you want to change:
 
 * `seo_title` – the custom SEO title. A string, or `null` to clear it and fall back to the default template.
 * `meta_description` – the custom meta description. A string, or `null` to clear it.
@@ -203,12 +208,12 @@ Both abilities return the same object (`get-post-seo-data` inside an array, `upd
 | Field | Type | Description |
 |---|---|---|
 | `post_id` | integer | The post ID. |
-| `post_title` | string \| null | The post title. |
+| `post_title` | string \| null | The post's breadcrumb title: the custom breadcrumb title when set, otherwise the post title. |
 | `permalink` | string \| null | The post's permalink (URL). |
 | `post_type` | string | The post type slug. |
 | `post_status` | string \| null | The post status, such as `publish` or `draft`. |
 | `seo_title` | string \| null | The custom SEO title, or `null` when none is set. |
-| `seo_title_rendered` | string \| null | The SEO title as output on the front end, with the default template applied and snippet variables expanded. |
+| `seo_title_rendered` | string \| null | The SEO title as output on the front end, with the default template applied and replacement variables expanded. |
 | `meta_description` | string \| null | The custom meta description, or `null` when none is set. |
 | `meta_description_rendered` | string \| null | The meta description as output on the front end. |
 | `focus_keyphrase` | string \| null | The focus keyphrase, or `null` when none is set. |
@@ -216,6 +221,7 @@ Both abilities return the same object (`get-post-seo-data` inside an array, `upd
 | `canonical_rendered` | string \| null | The canonical URL as output on the front end. |
 | `is_cornerstone` | boolean | Whether the post is marked as cornerstone content. |
 | `noindex` | boolean \| null | Whether search engines are told not to index this post. `true` means noindex, `false` forces indexing, `null` means the post-type default applies. |
+| `noindex_rendered` | boolean \| null | Whether search engines are actually told not to index this post, as output on the front end. |
 | `nofollow` | boolean | Whether links in the post are not to be followed. |
 | `noimageindex` | boolean | Whether images in the post are not to be indexed. |
 | `noarchive` | boolean | Whether search engines are told not to show a cached copy. |
@@ -229,12 +235,14 @@ Both abilities return the same object (`get-post-seo-data` inside an array, `upd
 | `twitter_description` | string \| null | The custom Twitter description. |
 | `twitter_description_rendered` | string \| null | The Twitter description as output on the front end. |
 | `schema_page_type` | string \| null | The Schema.org page type for the post. |
+| `schema_page_type_rendered` | array of strings \| null | The Schema.org page types output on the front end for the post. Empty when no WebPage is output for the post. |
 | `schema_article_type` | string \| null | The Schema.org article type for the post. |
+| `schema_article_type_rendered` | array of strings \| null | The Schema.org article types output on the front end for the post. Empty when no Article is output for the post. |
 | `seo_score` | string | The result of the SEO analysis when the post was last saved: one of `na`, `bad`, `ok`, or `good`. |
 | `readability_score` | string | The result of the readability analysis when the post was last saved. |
 | `inclusive_language_score` | string | The result of the inclusive language analysis when the post was last saved. |
 
-The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with snippet variables expanded. It is `null` when nothing is output. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
+The `*_rendered` companion of a field carries the value as actually output on the front end: the global default template applied where no custom value is set, with replacement variables expanded. A rendered title, description, or canonical URL is `null` when nothing is output, while `schema_page_type_rendered` and `schema_article_type_rendered` are empty lists in that case. This lets you distinguish a field the user left empty (a `null` stored value with a non-`null` rendered value) from what visitors and search engines actually see.
 
 ## Full definition
 A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete definition of each ability:
@@ -246,7 +254,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
 {
     "name": "yoast-seo/get-post-seo-data",
     "label": "Get Post SEO Data",
-    "description": "Get the SEO data for a post. Identify the post by post_id, by permalink (URL), or by title keywords; the title may be a comma-separated list and returns the SEO data for every post matching any of the values, paginated most recently modified first (use the page parameter to reach older matches). At least one identifier is required. Only posts the current user is allowed to edit are returned.",
+    "description": "Get the SEO data for a post of any post type. Identify the post by post_id, by permalink (URL), or by title keywords; the title may be a comma-separated list and returns the SEO data for every post matching any of the values, paginated most recently modified first (use the page parameter to reach older matches). At least one identifier is required. Only posts the current user is allowed to edit are returned.",
     "category": "yoast-seo",
     "input_schema": {
         "type": "object",
@@ -259,11 +267,11 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             },
             "permalink": {
                 "type": "string",
-                "description": "The permalink (URL) of the post to retrieve."
+                "description": "The full permalink (URL) of the post to retrieve, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
             },
             "title": {
                 "type": "string",
-                "description": "Keywords to search for in post titles. Provide a comma-separated list to search for several titles at once; each value is matched as a whole phrase against the post title, and a post matching any value is returned. At most 10 phrases are used per request; any beyond the first 10 are ignored. Results are paginated to 10 entities per page; see the page parameter."
+                "description": "Keywords to search for in post titles. Every post type is searched. Provide a comma-separated list to search for several titles at once; each value is matched as a whole phrase against the breadcrumb title of the post when a custom one is set, otherwise the post title, and a post matching any value is returned. At most 10 phrases are used per request; any beyond the first 10 are ignored. Results are paginated to 10 entities per page; see the page parameter."
             },
             "page": {
                 "type": "integer",
@@ -292,6 +300,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
                 "canonical_rendered": { "type": ["string", "null"] },
                 "is_cornerstone": { "type": "boolean" },
                 "noindex": { "type": ["boolean", "null"] },
+                "noindex_rendered": { "type": ["boolean", "null"] },
                 "nofollow": { "type": "boolean" },
                 "noimageindex": { "type": "boolean" },
                 "noarchive": { "type": "boolean" },
@@ -305,7 +314,9 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
                 "twitter_description": { "type": ["string", "null"] },
                 "twitter_description_rendered": { "type": ["string", "null"] },
                 "schema_page_type": { "type": ["string", "null"] },
+                "schema_page_type_rendered": { "type": ["array", "null"], "items": { "type": "string" } },
                 "schema_article_type": { "type": ["string", "null"] },
+                "schema_article_type_rendered": { "type": ["array", "null"], "items": { "type": "string" } },
                 "seo_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
                 "readability_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
                 "inclusive_language_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] }
@@ -333,7 +344,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
 {
     "name": "yoast-seo/update-post-seo-data",
     "label": "Update Post SEO Data",
-    "description": "Update the SEO data for a single post. Identify the post by post_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only posts the current user is allowed to edit can be updated.",
+    "description": "Update the SEO data for a single post of any post type. Identify the post by post_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only posts the current user is allowed to edit can be updated.",
     "category": "yoast-seo",
     "input_schema": {
         "type": "object",
@@ -346,7 +357,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             },
             "permalink": {
                 "type": "string",
-                "description": "The permalink (URL) of the post to update."
+                "description": "The full permalink (URL) of the post to update, exactly as the site outputs it, including the protocol (http or https) and any trailing slash. Relative URLs are not supported."
             },
             "seo_title": {
                 "type": ["string", "null"],
@@ -411,6 +422,7 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             "canonical_rendered": { "type": ["string", "null"] },
             "is_cornerstone": { "type": "boolean" },
             "noindex": { "type": ["boolean", "null"] },
+            "noindex_rendered": { "type": ["boolean", "null"] },
             "nofollow": { "type": "boolean" },
             "noimageindex": { "type": "boolean" },
             "noarchive": { "type": "boolean" },
@@ -424,7 +436,9 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             "twitter_description": { "type": ["string", "null"] },
             "twitter_description_rendered": { "type": ["string", "null"] },
             "schema_page_type": { "type": ["string", "null"] },
+            "schema_page_type_rendered": { "type": ["array", "null"], "items": { "type": "string" } },
             "schema_article_type": { "type": ["string", "null"] },
+            "schema_article_type_rendered": { "type": ["array", "null"], "items": { "type": "string" } },
             "seo_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
             "readability_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
             "inclusive_language_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },

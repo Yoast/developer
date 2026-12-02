@@ -10,15 +10,15 @@ Working on Yoast SEO itself rather than consuming it? See the [contributor setup
 
 ## Requirement: your project must register a Composer autoloader
 
-The Composer-distributed Yoast SEO package does not ship its own `vendor/autoload.php`. Yoast SEO's classes are loaded through your project's root autoloader, which must be registered before WordPress loads plugins. In practice this means a line equivalent to:
+The Composer-distributed Yoast SEO package does not ship its own `vendor/autoload.php`. Yoast SEO's classes are loaded through your project's root autoloader, which must be registered before WordPress loads regular plugins. In practice this means a line equivalent to:
 
 ```php
 require_once __DIR__ . '/vendor/autoload.php';
 ```
 
-before `require ABSPATH . 'wp-settings.php';` runs. Most Composer-managed WordPress stacks already do this; if yours doesn't, add it (in `wp-config.php`, in your scaffold's pre-WP bootstrap file, or via a small must-use plugin).
+Most Composer-managed WordPress stacks already include such a line. If yours doesn't, add the line to `wp-config.php` (before `require_once ABSPATH . 'wp-settings.php';`), to your scaffold's pre-WP bootstrap file, or to a small must-use plugin, which WordPress loads before regular plugins. `__DIR__` is the directory of the file that contains the line, so adjust the path to point to the `vendor/autoload.php` file in the root of your project.
 
-If no autoloader is registered, Yoast SEO will detect this on the first admin request, display a *"plugin installation is incomplete"* notice and self-deactivate.
+If no autoloader is registered, Yoast SEO detects this on the first admin request, displays a *"plugin installation is incomplete"* notice and deactivates itself. Yoast SEO Premium has no such check: without an autoloader, loading Premium causes a PHP fatal error, because PHP can't find the Premium classes.
 
 ## Yoast SEO
 
@@ -40,7 +40,7 @@ composer config repositories.my-yoast composer https://my.yoast.com/packages/
 composer require yoast/wordpress-seo-premium
 ```
 
-This installs Yoast SEO Premium and Yoast SEO (which Premium depends on) into `wp-content/plugins/`. Premium relies on the same project-level autoloader as Yoast SEO — see the [requirement](#requirement-your-project-must-register-a-composer-autoloader) above.
+This installs Yoast SEO Premium and Yoast SEO (which Premium depends on) into `wp-content/plugins/`. Premium relies on the same project-level autoloader as Yoast SEO. For details, see the [autoloader requirement](#requirement-your-project-must-register-a-composer-autoloader).
 
 ## Updating
 

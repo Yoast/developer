@@ -1,3 +1,21 @@
+## 29.0
+
+Release date: 2026-12-02
+
+#### Enhancements
+
+* Introduces a Yoast ability that lets agents retrieve information about existing Yoast SEO redirections.
+* Makes related keyphrases, synonyms, and words-for-linking fields compatible with the `wpseo_disable_metabox_in_block_editor` filter by persisting them via the REST API instead of metabox hidden fields when the filter is active.
+
+#### Bugfixes
+
+* Fixes a bug where AI Optimize would not work in the Classic Editor when the WordPress heartbeat was disabled.
+
+#### Other
+
+* Bumps the minimum required version of Yoast SEO to 29.0.
+* Sets the _WordPress tested up to_ version to 7.2.
+
 ## 28.9
 
 Release date: 2026-11-18

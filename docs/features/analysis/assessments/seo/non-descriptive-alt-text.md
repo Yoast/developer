@@ -16,7 +16,7 @@ The whole alt text is matched: "Product image" is flagged, "Product image of a r
 | **Name in code** | [`NonDescriptiveAltTextAssessment`](https://github.com/Yoast/wordpress-seo/blob/trunk/packages/yoastseo/src/scoring/assessments/seo/NonDescriptiveAltTextAssessment.js) |
 | **Title URL** | [https://yoa.st/non-descriptive-alt-text](https://yoa.st/non-descriptive-alt-text) |
 | **Call to action URL** | [https://yoa.st/non-descriptive-alt-text-cta](https://yoa.st/non-descriptive-alt-text-cta) |
-| **When it applies** | Only when at least one assessed image has non-descriptive alt text. Empty alt text is not flagged: that case is covered by the _Image alt attributes_ assessment on product pages. |
+| **When it applies** | Only when at least one assessed image has non-descriptive alt text. Empty alt text is not flagged: that case is covered by the [Image alt attributes](image-alt-attributes.md) assessment. |
 | **Product** | Yoast SEO (Free) |
 | **Content types** | **WordPress**: posts and pages, products (WooCommerce SEO)<br/>**Shopify**: products, blog posts and pages<br/>**Google Docs**: documents |
 | **Related keyphrases** | ❌ |

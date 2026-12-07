@@ -135,6 +135,7 @@ Examples:
 * [Title](seo/title.md) (Premium)
 
 ### Alt text assessments
+* [Image alt attributes](seo/image-alt-attributes.md)
 * [Keyphrase stuffing in alt text](seo/keyphrase-stuffing-in-alt-text.md)
 * [Alt text length](seo/alt-text-length.md)
 * [Duplicate alt text](seo/duplicate-alt-text.md)
@@ -142,7 +143,6 @@ Examples:
 * [Non-descriptive alt text](seo/non-descriptive-alt-text.md)
 
 ### Product page assessments (Yoast WooCommerce SEO and Yoast SEO for Shopify)
-* [Image alt attributes](seo/image-alt-attributes.md)
 * [Product identifier](seo/product-identifier.md)
 * [SKU](seo/sku.md)
 
@@ -202,11 +202,11 @@ Related keyphrases use a smaller set of assessments. See the **Related keyphrase
 | [Single title](seo/single-title.md) | ✅ | ✅ | ✅ |
 | [Function words in keyphrase](seo/function-words-in-keyphrase.md) | ✅ | ✅ | ✅ |
 | [Images](seo/images.md) | ✅ | ❌ | ✅ |
+| [Image alt attributes](seo/image-alt-attributes.md) | ✅ | ❌ | ✅ |
 | [Alt text length](seo/alt-text-length.md) | ✅ | ❌ | ✅ |
 | [Duplicate alt text](seo/duplicate-alt-text.md) | ✅ | ❌ | ✅ |
 | [Redundant phrase in alt text](seo/redundant-phrase-in-alt-text.md) | ✅ | ❌ | ✅ |
 | [Non-descriptive alt text](seo/non-descriptive-alt-text.md) | ✅ | ❌ | ✅ |
-| [Image alt attributes](seo/image-alt-attributes.md) | ❌ | ❌ | ✅ |
 | [Product identifier](seo/product-identifier.md) | ❌ | ❌ | ✅ |
 | [SKU](seo/sku.md) | ❌ | ❌ | ✅ |
 | [Keyphrase distribution](seo/keyphrase-distribution.md) (Premium) | ✅ | ✅ | ✅ |
@@ -236,11 +236,11 @@ Taxonomies are category, tag and custom taxonomy pages.
 | [Single title](seo/single-title.md) | ✅ | ✅ | ✅ | ❌ |
 | [Function words in keyphrase](seo/function-words-in-keyphrase.md) | ✅ | ✅ | ✅ | ✅ |
 | [Images](seo/images.md) | ✅ | ❌ | ✅ | ❌ |
+| [Image alt attributes](seo/image-alt-attributes.md) | ✅ | ❌ | ✅ | ❌ |
 | [Alt text length](seo/alt-text-length.md) | ✅ | ❌ | ✅ | ❌ |
 | [Duplicate alt text](seo/duplicate-alt-text.md) | ✅ | ❌ | ✅ | ❌ |
 | [Redundant phrase in alt text](seo/redundant-phrase-in-alt-text.md) | ✅ | ❌ | ✅ | ❌ |
 | [Non-descriptive alt text](seo/non-descriptive-alt-text.md) | ✅ | ❌ | ✅ | ❌ |
-| [Image alt attributes](seo/image-alt-attributes.md) | ✅ | ❌ | ❌ | ❌ |
 | [Product identifier](seo/product-identifier.md) | ✅ | ❌ | ❌ | ❌ |
 | [SKU](seo/sku.md) | ✅ | ❌ | ❌ | ❌ |
 | [Keyphrase distribution](seo/keyphrase-distribution.md) | ✅ | ✅ | ✅ | ❌ |
@@ -262,6 +262,7 @@ Taxonomies are category, tag and custom taxonomy pages.
 | [Single title](seo/single-title.md) | ✅ |
 | [Function words in keyphrase](seo/function-words-in-keyphrase.md) | ✅ |
 | [Images](seo/images.md) | ✅ |
+| [Image alt attributes](seo/image-alt-attributes.md) | ✅ |
 | [Alt text length](seo/alt-text-length.md) | ✅ |
 | [Duplicate alt text](seo/duplicate-alt-text.md) | ✅ |
 | [Redundant phrase in alt text](seo/redundant-phrase-in-alt-text.md) | ✅ |

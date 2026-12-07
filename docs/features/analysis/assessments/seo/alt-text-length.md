@@ -8,7 +8,7 @@ The **Alt text length** assessment checks whether the assessed images have alt t
 
 By default, it assesses the images in the text. A platform can limit all image assessments to the item's own images by providing the `providedImages` attribute of the `Paper`.
 
-Images without alt text are not counted as too short. That case is covered by the _Image alt attributes_ assessment on product pages.
+Images without alt text are not counted as too short. That case is covered by the [Image alt attributes](image-alt-attributes.md) assessment.
 
 | **Alt text length** | |
 |---|---|

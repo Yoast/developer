@@ -4,12 +4,15 @@ Release date: 2026-12-08
 
 #### Enhancements
 
-* Fixes a bug where stores had duplicate SEO tags after updating their theme, because the script tag was deleted and could not be created again.
-* Fixes a bug where stores had the inactive Yoast SEO marker html comment after updating their theme, because the installation detection mechanism was made unavailable.
-* Fixes a bug where the theme integration could show a success message while the Yoast SEO app embed was disabled.
 * Shows an explanation on the Theme integration screen that the theme's own SEO tags are still in place when the merchant did not allow Yoast SEO to clean up conflicting code.
 * Shows a notification in the settings pages when the Yoast SEO app embed is disabled with a link to the theme editor.
 * Shows a warning on the Theme integration screen that lists the theme files that could not be integrated.
+
+#### Bugfixes
+
+* Fixes a bug where stores had duplicate SEO tags after updating their theme, because the script tag was deleted and could not be created again.
+* Fixes a bug where stores had the inactive Yoast SEO marker html comment after updating their theme, because the installation detection mechanism was made unavailable.
+* Fixes a bug where the theme integration could show a success message while the Yoast SEO app embed was disabled.
 
 ## 20/11/2026 10:48 (UTC)
 

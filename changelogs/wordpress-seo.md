@@ -1,3 +1,27 @@
+= 29.1 =
+
+Release date: 2026-12-14
+
+Yoast SEO 29.1 brings more enhancements and bugfixes. [Find more information about our software releases and updates here](https://yoa.st/releases).
+
+#### Enhancements
+
+* Improves Yoast abilities that enable features to better inform users and agents when said features are disabled programmatically.
+* Introduces a new Yoast ability that lets agents read author Schema data.
+* Introduces a new Yoast ability to allow agents to read Site representation settings.
+* Introduces a Yoast ability that lets agents get the status of Yoast SEO data optimization.
+* Introduces a Yoast ability to get the status of features like the llms.txt feature or the XML sitemap feature.
+
+#### Bugfixes
+
+* Fixes a bug where the keyphrase in slug assessment showed a false negative when the focus keyphrase contained a period. Props to [@ikamal7](https://github.com/ikamal7).
+* Fixes a bug where the post editor logged a `wp.compose.pure` deprecation warning on WordPress 7.1. Props to [@faisalahammad](https://github.com/faisalahammad).
+
+#### Other
+
+* Aligns the `yoast-seo/update-post-seo-data` ability with the settings UI for WooCommerce products.
+* Improves compatibility with WooCommerce 11.4 by keeping the `og:type` set by Yoast SEO on the shop page, products and product category, brand and tag pages.
+
 = 29.0 =
 
 Release date: 2026-12-02

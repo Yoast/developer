@@ -1,3 +1,21 @@
+## 17.2
+
+Release date: 2026-12-14
+
+#### Enhancements
+
+* Adds compatibility with the MPN field of WooCommerce 11.4 where the product CSV export and import keep WooCommerce's MPN in the MPN column and put the Yoast SEO MPN in a separate MPN (Yoast SEO) column.
+* Improves compatibility with WooCommerce 11.4 by keeping the `og:type` set by Yoast SEO on the shop page and on product category, brand and tag pages.
+
+#### Bugfixes
+
+* Fixes a bug where the `gtin` and `mpn` properties were missing from the schema when GTIN/MPN were entered via WooCommerce's native product fields instead of Yoast's own identifier fields.
+
+#### Other
+
+* Bumps the minimum required version of Yoast SEO to 29.1.
+* Sets the _WordPress tested up to_ version to 7.2.
+
 ## 17.1
 
 Release date: 2026-11-18

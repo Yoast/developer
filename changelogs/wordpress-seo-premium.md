@@ -1,3 +1,17 @@
+## 29.1
+
+Release date: 2026-12-14
+
+Yoast SEO 29.1 brings more enhancements and bugfixes. [Find more information about our software releases and updates here](https://yoa.st/releases).
+
+#### Bugfixes
+
+* Fixes a bug where users able to create redirects could make the server send requests to internal addresses when the redirect target was validated.
+
+#### Other
+
+* Bumps the minimum required version of Yoast SEO to 29.1.
+
 ## 29.0
 
 Release date: 2026-12-02

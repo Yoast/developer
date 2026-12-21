@@ -53,6 +53,7 @@ With Yoast SEO Premium active, it also registers:
 * Two [Blocked bots](blocked-bots.md) abilities for working with the bots that are prevented from crawling the site through the robots.txt file (Google-Extended, GPTBot, and CCBot):
   * one that **reads** which bots are blocked
   * one that **blocks or allows** them.
+* One **read-only** [Redirects](redirects.md) ability that lists the redirects configured on the site, optionally filtered by origin URL, destination URL, redirect type, or format.
 
 They can all be discovered at `/wp-json/wp-abilities/v1/abilities?category=yoast-seo` along with their most relevant information.
 

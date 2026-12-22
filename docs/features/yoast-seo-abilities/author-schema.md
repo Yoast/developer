@@ -85,7 +85,7 @@ Social profile values are validated: an invalid URL is not saved and a warning i
 
 #### Yoast SEO Premium fields
 
-When Yoast SEO Premium is active, both abilities also include the fields below. They are listed in the abilities' input and output schemas only while Premium is active; without Premium, sending them to `update-author-schema` is rejected as an unknown field.
+When Yoast SEO Premium is active, both abilities also include the fields below in their output schemas, and `update-author-schema` also accepts them in its input schema. Without Premium, sending them to `update-author-schema` is rejected as an unknown field.
 
 | Field | Type | Description |
 |---|---|---|

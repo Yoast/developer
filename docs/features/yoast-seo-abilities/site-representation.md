@@ -2,26 +2,61 @@
 id: site-representation
 title: "Yoast SEO Abilities - Site representation"
 sidebar_label: Site representation
-description: This documentation explains the ability that updates the Yoast SEO site representation settings.
+description: This documentation explains the abilities that read and update the Yoast SEO site representation settings.
 ---
 
-Yoast SEO registers one ability to update the site representation settings: the information that tells search engines whether the site represents an organization or a person, and provides the name, logo, social profiles, and related details used in the site's organization schema. With Yoast SEO Premium active, it can also update the organization's additional details and identifiers.
+Yoast SEO registers two abilities to work with the site representation settings: the information that tells search engines whether the site represents an organization or a person, and provides the name, logo, social profiles, and related details used in the site's organization schema. One ability reads the settings and the other updates them. With Yoast SEO Premium active, they also read and update the organization's additional details and identifiers.
 
 ## Permissions
 
-The `yoast-seo/update-site-representation` ability is gated behind the `wpseo_manage_options` capability, the same capability that gates the Yoast SEO settings page where the site representation is configured.
+Both abilities are gated behind the `wpseo_manage_options` capability, the same capability that gates the Yoast SEO settings page where the site representation is configured.
 
 ## Annotations
 
-The ability declares a set of [behavior annotations](overview.md#annotations) as hints for AI agents and other MCP clients:
+Each ability declares a set of [behavior annotations](overview.md#annotations) as hints for AI agents and other MCP clients:
 
 | Ability | Read-only | Destructive | Idempotent |
 |---|---|---|---|
+| `yoast-seo/get-site-representation` | Yes | No | Yes |
 | `yoast-seo/update-site-representation` | No | Not declared (`null`) | Yes |
 
 An empty value that clears a field can be an empty string, `0`, or an empty array, depending on the field.
 
-## Input
+## `get-site-representation`
+
+Returns the current value of every site representation setting, keyed by field name. This includes the [Yoast SEO Premium fields](#yoast-seo-premium-fields) when Premium is active. The ability takes no input; an empty `input` object is also accepted.
+
+The settings are returned as stored, so an empty value means the setting is not set, and the site falls back to what the [description of that field](#input) says. For example, an empty `company_name` means the site name is used, and a `company_logo_id` of `0` means the site logo is used.
+
+### Usage
+
+Send a _GET_ request to the ability's `/run` endpoint:
+
+```
+GET /wp-json/wp-abilities/v1/abilities/yoast-seo/get-site-representation/run
+```
+
+The response has the same shape as the [output of `update-site-representation`](#output), without a `warning`:
+
+```json
+{
+    "company_or_person": "company",
+    "company_name": "Acme Corp",
+    "company_alternate_name": "",
+    "company_logo_id": 0,
+    "company_or_person_user_id": 0,
+    "person_logo_id": 0,
+    "facebook_site": "",
+    "twitter_site": "acmecorp",
+    "other_social_urls": []
+}
+```
+
+## `update-site-representation`
+
+Updates the site representation settings and returns the new state of all of them.
+
+### Input
 
 Send a POST request to `/wp-json/wp-abilities/v1/abilities/yoast-seo/update-site-representation/run` with an `input` object containing any of the fields below. At least one field is required. Only the fields you include are changed; every other setting is left untouched.
 
@@ -43,7 +78,7 @@ A provided empty value (an empty string, `0`, or an empty array) clears that set
 When Yoast Local SEO is active, it requires the site to represent an organization, so `company_or_person` is always `"company"`. Setting it to `"person"` is not saved and returns a warning, and the field's description in the input schema mentions this upfront.
 :::
 
-### Yoast SEO Premium fields
+#### Yoast SEO Premium fields
 
 When Yoast SEO Premium is active, the ability also accepts the fields below. They are listed in the ability's input and output schema only while Premium is active; without Premium, sending them is rejected as an unknown field. Like the organization fields above, they are only used in the schema when `company_or_person` is `"company"`.
 
@@ -69,7 +104,7 @@ A malformed founding date or number of employees, a description longer than 2000
 When Yoast Local SEO is active, it provides the organization's email address, phone number, VAT ID, and tax ID. Setting `org-email`, `org-phone`, `org-vat-id`, or `org-tax-id` then has no effect, so they are not saved and a warning is returned instead. Their descriptions in the input schema mention this upfront. Clearing them with an empty string is still allowed, so values saved before Yoast Local SEO was activated can be removed.
 :::
 
-## Output
+### Output
 
 The response contains the new value of every site representation setting, not only the ones you provided, including the Yoast SEO Premium fields when Premium is active.
 
@@ -98,7 +133,7 @@ When a requested setting could not be applied or saved, the response also contai
 }
 ```
 
-## Usage examples
+### Usage examples
 
 Set the site to represent an organization named "Acme Corp":
 
@@ -151,15 +186,21 @@ Set the site to represent a person (user ID 3):
 }
 ```
 
-## How to disable it programmatically
+## How to disable them programmatically
 
-You can unregister this ability through the WordPress-native `wp_abilities_api_init` action:
+You can unregister either of these abilities through the WordPress-native `wp_abilities_api_init` action. Remove a name from the array to keep that ability enabled:
 
 ```php
 <?php
 add_action( 'wp_abilities_api_init', function() {
-    if ( wp_has_ability( 'yoast-seo/update-site-representation' ) ) {
-        wp_unregister_ability( 'yoast-seo/update-site-representation' );
+    $abilities = [
+        'yoast-seo/get-site-representation',
+        'yoast-seo/update-site-representation',
+    ];
+    foreach ( $abilities as $ability ) {
+        if ( wp_has_ability( $ability ) ) {
+            wp_unregister_ability( $ability );
+        }
     }
 }, 20 ); // Run after Yoast SEO registers at default priority 10.
 ```

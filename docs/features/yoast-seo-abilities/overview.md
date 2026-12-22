@@ -33,20 +33,26 @@ Yoast SEO registers the following abilities:
   * one that **updates** the settings of one of them.
 
   With [Yoast SEO Premium](archives-and-special-pages-seo-settings.md#yoast-seo-premium-fields) active, they also read and update the social title and description of these pages.
-* One [Author schema](author-schema.md) ability for working with the author schema settings of individual users, which populate their Person schema:
-  * it **reads** a user's author schema settings
-  * and **updates** them.
+* Two [Author schema](author-schema.md) abilities for working with the author schema settings of individual users, which populate their Person schema:
+  * one that **reads** a user's author schema settings
+  * one that **updates** them.
 * Two [Author SEO data](author-seo-data.md) abilities for working with the SEO data of individual author archives:
   * one that **reads** an author archive's SEO data
   * one that **updates** it.
-* Six [Feature toggle](feature-toggles.md) abilities that enable or disable individual Yoast SEO features:
+* Seven [Feature toggle](feature-toggles.md) abilities: one **read-only** ability that checks which Yoast SEO features are enabled, and six that enable or disable individual features:
+  * `yoast-seo/get-feature-statuses` — check whether each feature is enabled and in effect on the site
   * `yoast-seo/set-llms-txt-status` — toggle the llms.txt feature on or off
   * `yoast-seo/set-schema-aggregation-endpoint-status` — toggle the Schema Aggregation endpoint on or off
   * `yoast-seo/set-schema-framework-status` — toggle the Schema Framework (JSON-LD output) on or off
   * `yoast-seo/set-xml-sitemap-status` — toggle the XML sitemap on or off
   * `yoast-seo/set-open-graph-status` — toggle Open Graph data output on or off
   * `yoast-seo/set-x-card-status` — toggle X card data output on or off
-* One [Site representation](site-representation.md) ability that updates the name, logo, social profiles, and person/organization toggle used in the site's organization schema. With [Yoast SEO Premium](site-representation.md#yoast-seo-premium-fields) active, it also updates the organization's additional details and identifiers.
+* Two [Site representation](site-representation.md) abilities for working with the name, logo, social profiles, and person/organization toggle used in the site's organization schema:
+  * one that **reads** the site representation settings
+  * one that **updates** them.
+
+  With [Yoast SEO Premium](site-representation.md#yoast-seo-premium-fields) active, they also read and update the organization's additional details and identifiers.
+* One **read-only** [SEO data optimization status](seo-data-optimization-status.md) ability that reports whether the SEO data optimization (the building of [indexables](/features/indexables/functional-specification.md)) is enabled and complete, which explains why the abilities that depend on it can be missing or not find content.
 
 With Yoast SEO Premium active, it also registers:
 
@@ -98,4 +104,4 @@ Every ability declares structured input and output schemas providing consumers a
 
 ## Prerequisites
 * WordPress 6.9 or higher.
-* For the [Analysis scores](analysis-scores.md), [Post's SEO data](posts-seo-data.md), [Term's SEO data](terms-seo-data.md), and [Author SEO data](author-seo-data.md) abilities, [indexables](/features/indexables/functional-specification.md) should be enabled and fully built. The other abilities don't use them.
+* For the [Analysis scores](analysis-scores.md), [Post's SEO data](posts-seo-data.md), [Term's SEO data](terms-seo-data.md), and [Author SEO data](author-seo-data.md) abilities, [indexables](/features/indexables/functional-specification.md) should be enabled and fully built. The other abilities don't use them. The [SEO data optimization status](seo-data-optimization-status.md) ability reports whether they are.

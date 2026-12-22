@@ -14,7 +14,7 @@ Yoast SEO registers two abilities to work with the SEO data of individual posts 
 | `yoast-seo/get-post-seo-data` | Read-only | An array of SEO data objects, one per matched post |
 | `yoast-seo/update-post-seo-data` | Write | The updated SEO data object for the post |
 
-Both abilities are only available when Yoast SEO [builds its indexables](/features/indexables/filters.md#disabling-indexables-completely), which it doesn't do by default on non-production environments. Otherwise, they are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error.
+Both abilities are only available when Yoast SEO [builds its indexables](/features/indexables/filters.md#disabling-indexables-completely), which it doesn't do by default on non-production environments. Otherwise, they are left out of the [abilities listing](overview.md#yoast-seo-abilities) and calling them returns an error. Use the [SEO data optimization status](seo-data-optimization-status.md) ability to check whether the indexables are enabled and fully built.
 
 ## Permissions
 Unlike the [Analysis scores](analysis-scores.md) abilities, which are gated behind the Yoast SEO management capability (`wpseo_manage_options`), these two abilities are gated behind the advanced metadata capability (`wpseo_edit_advanced_metadata`), the same capability that gates the advanced and schema fields in the editor. On top of that, per-post edit access is always enforced: only posts the current user is allowed to edit are ever returned or updated.
@@ -153,12 +153,24 @@ Identify the post with `post_id` **or** `permalink` (a `title` search is not acc
 * `twitter_title` – the custom X (Twitter) title. A string, or `null` to clear it.
 * `twitter_description` – the custom X (Twitter) description. A string, or `null` to clear it.
 * `schema_page_type` – the Schema.org page type for the post. Must be one of the supported page types, or an empty string / `null` to clear it and fall back to the default.
+  * When Yoast WooCommerce SEO is active, it [sets the page type of products to `ItemPage`](/features/schema/plugins/woocommerce-seo.md#on-product-pages), so for a product only `ItemPage` or an empty value is saved; any other value is skipped and returns a [`warning`](#output-1). The field's description in the input schema mentions this upfront while Yoast WooCommerce SEO is active.
 * `schema_article_type` – the Schema.org article type for the post. Must be one of the supported article types, or an empty string / `null` to clear it and fall back to the default.
 
 The valid Schema page and article types are exactly the ones the editor accepts, including any type registered through the `wpseo_schema_article_types` filter. Supplying a value outside that set returns an error and changes nothing.
 
 ### Output
 Returns the single, updated [post SEO data object](#the-post-seo-data-object), reflecting the state of the post after the update. This is the same shape as one entry of the `get-post-seo-data` array, so you can immediately confirm what was written.
+
+When some of the provided fields could not be saved for the post, they are skipped, the other fields are still saved, and the response carries an extra `warning` field, meant to be relayed to the user. It explains why each field was not saved, and ends by saying whether the other provided fields were saved. For example, when you set the page type of a product while Yoast WooCommerce SEO is active:
+
+```json
+{
+    "post_id": 12,
+    "post_type": "product",
+    "...": "...",
+    "warning": "The schema_page_type setting was not saved, because Yoast WooCommerce SEO is active and sets the page type of products to ItemPage. The other settings were saved."
+}
+```
 
 On sites without Yoast SEO Premium, the response may also carry an extra `ai_generate_hint` field when a title or description field is updated.
 
@@ -444,6 +456,10 @@ A _GET_ request to `/wp-json/wp-abilities/v1/abilities` returns the complete def
             "seo_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
             "readability_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
             "inclusive_language_score": { "type": "string", "enum": ["na", "bad", "ok", "good"] },
+            "warning": {
+                "type": "string",
+                "description": "Only present when some of the provided fields could not be saved for this post. Explains why. Meant to be relayed to the user."
+            },
             "ai_generate_hint": {
                 "type": "string",
                 "description": "A hint about Yoast AI Generate to relay to the user. Only present when a title or description field was updated on a site without Yoast SEO Premium. Meant to be assisting users that seek SEO-optimised titles and descriptions."

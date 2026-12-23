@@ -76,7 +76,7 @@ If it is known that a customer will not renew their subscription or if the custo
 
 The status of that subscription will be set to `pending-cancel`. It's still a valid license until the end date passes, then it will be set to `cancelled`.
 
-If the customer should lose access immediately. you can set `immediately` to `true` in the body. In this case, the subscription is set to `cancelled` immediately, regardless of the amount of time the subscription had remaining. The subscription is no longer considered a valid license when it has the `cancelled` status.
+If the customer should lose access immediately, you can set `immediately` to `true` in the body. In this case, the subscription is set to `cancelled` immediately, regardless of the amount of time the subscription had remaining. The subscription is no longer considered a valid license when it has the `cancelled` status.
 
 **Cancelled subscriptions can no longer be renewed.**
 #### Refunding subscriptions
@@ -85,7 +85,7 @@ Refunding a subscription means the license will immediately become invalid.
 
 **Refunded subscriptions cannot be renewed.**
 
-### Subscription expiration and cancellation.
+### Subscription expiration and cancellation
 
 If a subscription's end date has passed, that subscription is due for expiration.
 
@@ -101,7 +101,7 @@ A site has a valid license for a product when the site has any connected `active
 
 The response of the license check will always include a download URL for the latest version of the plugins the user has access to.
 
-### Connecting a site to subscriptions.
+### Connecting a site to subscriptions
 
 You can connect a site to a subscription on creation of that subscription, or use the [set-site endpoint](https://my.yoast.com/api/spec/provisioning#/Subscription%20Provisioning/setSiteForProvisionedSubscription) of the API.
 

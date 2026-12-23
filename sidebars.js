@@ -421,6 +421,7 @@ module.exports = {
 							type: "category",
 							label: "APIs",
 							items: [
+								"customization/myyoast/apis/overview",
 								"customization/myyoast/apis/subscription-api",
 							],
 						},

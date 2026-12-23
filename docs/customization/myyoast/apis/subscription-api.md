@@ -23,16 +23,6 @@ We create an account for each provisioner, and with the credentials for that acc
 
 The API uses basic auth. If you are a provisioner and do not yet have the proper credentials to call the provisioning API, please contact us.
 
-## Client API
-
-To assist provisioners we have used [swagger-codegen](https://swagger.io/docs/open-source-tools/swagger-codegen/) to generate clients for the API. There's:
-
-- [PHP client](https://github.com/Yoast/subscription-api-php-client)
-    - [With additional documentation](https://github.com/Yoast/subscription-api-php-client/blob/main/docs/Api/SubscriptionProvisioningApi.md)
-- [JavaScript client](https://github.com/Yoast/subscription-api-javascript-client)
-
-The readme of these clients explains how to install and use them.
-
 ## Subscription
 
 A subscription gives a site a valid license for a plugin on the site of the customer's choice, for a set amount of time.

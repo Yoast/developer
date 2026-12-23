@@ -11,7 +11,9 @@ The subscription API can be used by Yoast partners to create subscriptions in My
 If you wish to become a Yoast partner, please contact [partners@yoast.com](mailto:partners@yoast.com).
 :::
 
-We have a Swagger document you can use to [explore the API](https://my.yoast.com/provisioning-api/#/). We can provide the credentials to view it.
+You can [explore the API](https://my.yoast.com/api/spec/provisioning) in its OpenAPI specification, where it's called the Provisioning API.
+
+For our other public APIs, see the [MyYoast API overview](overview.md).
 
 ## Provisioner
 
@@ -47,7 +49,7 @@ There are five possible statuses a subscription can have:
 
 ### Creating subscriptions
 
-You can use the [create endpoint](https://my.yoast.com/provisioning-api/#/Subscription%20Provisioning/post_api_provisioning_subscriptions_create) to create a new subscription.
+You can use the [create endpoint](https://my.yoast.com/api/spec/provisioning#/Subscription%20Provisioning/createProvisionedSubscription) to create a new subscription.
 
 When creating a subscription, you should send along the site the customer wants to connect their subscription to. A subscription acts as a valid license for its connected site.
 
@@ -61,7 +63,7 @@ If the subscription should give the user access to courses (such as a Yoast SEO 
 
 ### Renewing subscriptions
 
-You can use the [renew endpoint](https://my.yoast.com/provisioning-api/#/Subscription%20Provisioning/post_api_provisioning_subscriptions__id__renew) to renew an existing subscription.
+You can use the [renew endpoint](https://my.yoast.com/api/spec/provisioning#/Subscription%20Provisioning/renewSubscription) to renew an existing subscription.
 
 Renewing a subscription extends the subscription duration. The amount of time the subscription is extended by depends on the product.
 Most products give access for one year. Some products give access for a month. This is or will be configured for your provisioner account.
@@ -80,7 +82,7 @@ There are three active ways to invalidate a subscription.
 
 #### Cancelling subscriptions
 
-If it is known that a customer will not renew their subscription or if the customer should no longer have their subscription, the [cancel endpoint](https://my.yoast.com/provisioning-api/#/Subscription%20Provisioning/post_api_provisioning_subscriptions__id__cancel) should be used.
+If it is known that a customer will not renew their subscription or if the customer should no longer have their subscription, the [cancel endpoint](https://my.yoast.com/api/spec/provisioning#/Subscription%20Provisioning/cancelProvisionedSubscription) should be used.
 
 The status of that subscription will be set to `pending-cancel`. It's still a valid license until the end date passes, then it will be set to `cancelled`.
 
@@ -88,7 +90,7 @@ If the customer should lose access immediately. you can set `immediately` to `tr
 
 **Cancelled subscriptions can no longer be renewed.**
 #### Refunding subscriptions
-To indicate that the customer’s purchase is refunded the [refund endpoint](https://my.yoast.com/provisioning-api/#/Subscription%20Provisioning/post_api_provisioning_subscriptions__id__refund) should be used.
+To indicate that the customer’s purchase is refunded the [refund endpoint](https://my.yoast.com/api/spec/provisioning#/Subscription%20Provisioning/refundSubscription) should be used.
 Refunding a subscription means the license will immediately become invalid.
 
 **Refunded subscriptions cannot be renewed.**
@@ -111,7 +113,7 @@ The response of the license check will always include a download URL for the lat
 
 ### Connecting a site to subscriptions.
 
-You can connect a site to a subscription on creation of that subscription, or use the [set-site endpoint](https://my.yoast.com/provisioning-api/#/Subscription%20Provisioning/post_api_provisioning_subscriptions__id__set_site) of the API.
+You can connect a site to a subscription on creation of that subscription, or use the [set-site endpoint](https://my.yoast.com/api/spec/provisioning#/Subscription%20Provisioning/setSiteForProvisionedSubscription) of the API.
 
 ## Getting the plugin
 

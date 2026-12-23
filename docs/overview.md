@@ -45,3 +45,4 @@ Want to integrate Yoast SEO into your platform? Check out our documentation on [
 - [Surfaces API](customization/apis/surfaces-api)
 - [Metadata API](customization/apis/metadata-api)
 - [Schema API](features/schema/api)
+- [MyYoast APIs](customization/myyoast/apis/overview.md)

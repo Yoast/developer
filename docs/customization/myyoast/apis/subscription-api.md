@@ -29,7 +29,7 @@ To assist provisioners we have used [swagger-codegen](https://swagger.io/docs/op
 
 - [PHP client](https://github.com/Yoast/subscription-api-php-client)
     - [With additional documentation](https://github.com/Yoast/subscription-api-php-client/blob/main/docs/Api/SubscriptionProvisioningApi.md)
-- [javascript client](https://github.com/Yoast/subscription-api-javascript-client)
+- [JavaScript client](https://github.com/Yoast/subscription-api-javascript-client)
 
 The readme of these clients explains how to install and use them.
 
@@ -45,7 +45,7 @@ There are five possible statuses a subscription can have:
 - `pending-cancel`: The customer has manually cancelled their subscription. The subscription will not be renewed, and will be set to `cancelled` when the end date has passed.
 - `cancelled`: The subscription has been cancelled, and no longer provides a valid license.
 - `expired`: The subscription's end date has passed without renewing, and no longer provides a valid license.
-- `refunded` The has been refunded, and no longer provides a valid license.
+- `refunded`: The subscription has been refunded, and no longer provides a valid license.
 
 ### Creating subscriptions
 
@@ -73,7 +73,7 @@ If the end date of a subscription is in the past, the amount of extra time is ad
 
 **Cancelled or refunded subscriptions can no longer be renewed.**
 
-### Invalidate subscription licences
+### Invalidate subscription licenses
 
 There are three active ways to invalidate a subscription.
 - Cancel and let the subscription run till the end of the term. status:`pending-cancel`
